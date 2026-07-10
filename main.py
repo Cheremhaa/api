@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 
     if get_settings().SEED_CONTROL_PLANE_DEV:
         async with async_session_maker() as session:
-            await seed_control_plane_dev_data(session)
+            await seed_coчntrol_plane_dev_data(session)
 
     yield
 
@@ -32,20 +32,22 @@ app = FastAPI(
     swagger_ui_parameters={"persistAuthorization": True}
 )
 
+API_PREFIX = "/api"
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["*"]
 )
 
-app.include_router(auth_router)
-app.include_router(users_router)
-app.include_router(payments_router)
-app.include_router(plans_router)
-app.include_router(internal_router)
-app.include_router(subscriptions_router)
-app.include_router(invites_router)
+app.include_router(auth_router, prefix=API_PREFIX)
+app.include_router(users_router, prefix=API_PREFIX)
+app.include_router(payments_router, prefix=API_PREFIX)
+app.include_router(plans_router, prefix=API_PREFIX)
+app.include_router(internal_router, prefix=API_PREFIX)
+app.include_router(subscriptions_router, prefix=API_PREFIX)
+app.include_router(invites_router, prefix=API_PREFIX)
 
 
 if __name__ == "__main__":
